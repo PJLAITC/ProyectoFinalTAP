@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox alignment="CENTER" prefHeight="600" prefWidth="450" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.proyectofinal.controller.MenuController">
+    <padding>
+        <Insets bottom="30" left="40" right="40" top="30" />
+    </padding>
+    <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Simulacion Bancaria" textFill="#3f2cea" translateY="-100.0" />
 
-</AnchorPane>
+    <Button onAction="#consultarSaldo" prefWidth="250" text="Consultar Saldo" />
+
+    <Button onAction="#abrirDeposito" prefWidth="250" text="Depositar" />
+
+    <Button onAction="#abrirRetiro" prefWidth="250" text="Retirar" />
+
+    <Button onAction="#abrirTransferencia" prefWidth="250" text="Transferir" />
+
+    <Button onAction="#verMovimientos" prefWidth="250" text="Movimientos" />
+
+    <Button onAction="#cerrarSesion" prefWidth="250" text="Cerrar Sesion" textFill="RED" />
+   <Label text="TAP_PF_PJLA" translateY="120.0" />
+</VBox>

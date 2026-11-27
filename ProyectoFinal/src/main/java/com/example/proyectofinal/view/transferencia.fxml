@@ -1,14 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox alignment="CENTER" prefHeight="550" prefWidth="500" spacing="15" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.proyectofinal.controller.TransferenciaController">
+    <padding>
+        <Insets bottom="30" left="40" right="40" top="30" />
+    </padding>
+    <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Transferencia" textFill="#0040ed" translateY="-50.0" />
 
-</AnchorPane>
+    <Label fx:id="lblCuentaOrigen" text="0000000000" textFill="#ff1515" translateY="-30.0">
+      <graphic>
+      
+          <Label text="Remitente" />
+      </graphic></Label>
+
+    <Label text="Numero de Cuenta Receptor" translateX="-75.0" />
+
+    <TextField fx:id="txtCuentaDestino" maxWidth="300" />
+
+    <Label text="Cantidad" translateX="-125.0" />
+
+    <TextField fx:id="txtMonto" maxWidth="300" />
+
+    <Button onAction="#realizarTransferencia" prefWidth="220" text="Transferir" translateY="50.0" />
+
+    <Button onAction="#regresarMenu" prefWidth="220" text="Cancelar" translateY="50.0">
+      <font>
+         <Font name="Arial Black" size="12.0" />
+      </font></Button>
+
+    <Label fx:id="lblMensaje" text="" wrapText="true" />
+</VBox>

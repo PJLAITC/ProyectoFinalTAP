@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox alignment="CENTER" prefHeight="400" prefWidth="450" spacing="20" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.proyectofinal.controller.SaldoController">
 
-</AnchorPane>
+    <padding>
+        <Insets bottom="30" left="40" right="40" top="30" />
+    </padding>
+
+    <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Informacion Bancaria" textFill="#1d30ff" translateY="-50.0" />
+
+    <Label fx:id="lblCuenta" text="Cuenta: 0000000000" translateY="-30.0" />
+
+    <Label fx:id="lblSaldo" style="-fx-font-size: 32px; -fx-font-weight: bold;" text="0.00" textFill="#3ec726" translateY="-15.0">
+      <graphic>
+      
+          <Label style="-fx-font-size: 18px;" text="Saldo disponible" />
+      </graphic></Label>
+
+    <Button onAction="#regresarMenu" prefHeight="26.0" prefWidth="119.0" text="Regresar" />
+</VBox>
