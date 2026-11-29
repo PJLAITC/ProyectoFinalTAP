@@ -2,6 +2,7 @@ package com.example.proyectofinal.dao;
 
 import com.example.proyectofinal.conexion.Conexion;
 import com.example.proyectofinal.model.Cuenta;
+import com.example.proyectofinal.model.Usuario;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -28,11 +29,18 @@ public class CuentaDAOImpl implements CuentaDAO {
 
             if (rs.next()) {
 
+                // Crear el objeto Usuario usando el ID de la cuenta
+                Usuario usuario = new Usuario(
+                        rs.getInt("usuario_id"),
+                        "",
+                        ""
+                );
+                usuario.setId(rs.getInt("usuario_id"));
+
                 Cuenta cuenta = new Cuenta(
                         rs.getString("numero_cuenta"),
                         rs.getDouble("saldo"),
-                        rs.getInt("usuario_id"),
-                        rs.getString("tipo")
+                        usuario
                 );
 
                 return Optional.of(cuenta);
@@ -47,7 +55,45 @@ public class CuentaDAOImpl implements CuentaDAO {
 
     @Override
     public List<Cuenta> listarPorUsuario(int usuarioId) {
-        return new ArrayList<>();
+
+        List<Cuenta> cuentas = new ArrayList<>();
+
+        String sql = """
+                SELECT numero_cuenta, saldo, tipo, usuario_id
+                FROM cuentas
+                WHERE usuario_id = ?
+                """;
+
+        try (Connection con = Conexion.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, usuarioId);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+
+                Usuario usuario = new Usuario(
+                        rs.getInt("usuario_id"),
+                        "",
+                        ""
+                );
+                usuario.setId(rs.getInt("usuario_id"));
+
+                Cuenta cuenta = new Cuenta(
+                        rs.getString("numero_cuenta"),
+                        rs.getDouble("saldo"),
+                        usuario
+                );
+
+                cuentas.add(cuenta);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return cuentas;
     }
 
     @Override
