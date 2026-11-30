@@ -7,6 +7,11 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import com.example.proyectofinal.view.MainApp;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import java.io.IOException;
 
 import java.util.Optional;
 
@@ -48,11 +53,27 @@ public class SaldoController {
         }
     }
 
+
     @FXML
     private void regresarMenu(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    MainApp.class.getResource("menu.fxml")
+            );
 
-        Stage stage = (Stage) lblSaldo.getScene().getWindow();
+            Parent root = loader.load();
 
-        stage.close();
+            MenuController controller = loader.getController();
+            controller.setNumeroCuenta(numeroCuenta);
+
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("Cajero Automatico");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

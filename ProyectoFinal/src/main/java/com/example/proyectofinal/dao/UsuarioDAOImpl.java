@@ -12,7 +12,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     public Optional<Usuario> buscarPorId(int id) {
 
         String sql = """
-                SELECT id, nombre, pin
+                SELECT id, nombre, password
                 FROM usuarios
                 WHERE id = ?
                 """;
@@ -29,7 +29,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
                 Usuario usuario = new Usuario(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("pin")
+                        rs.getString("password")
                 );
 
                 return Optional.of(usuario);
@@ -43,23 +43,20 @@ public class UsuarioDAOImpl implements UsuarioDAO {
     }
 
     @Override
-    public Optional<Usuario> buscarPorCuentaYPin(
-            String numeroCuenta, String pin) {
+    public Optional<Usuario> buscarPorNombreYPassword(
+            String nombre, String password) {
 
         String sql = """
-                SELECT u.id, u.nombre, u.pin
-                FROM usuarios u
-                INNER JOIN cuentas c
-                    ON u.id = c.usuario_id
-                WHERE c.numero_cuenta = ?
-                AND u.pin = ?
-                """;
+            SELECT id, nombre, password
+            FROM usuarios
+            WHERE nombre = ? AND password = ?
+            """;
 
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, numeroCuenta);
-            ps.setString(2, pin);
+            ps.setString(1, nombre);
+            ps.setString(2, password);
 
             ResultSet rs = ps.executeQuery();
 
@@ -68,7 +65,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
                 Usuario usuario = new Usuario(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("pin")
+                        rs.getString("password")
                 );
 
                 return Optional.of(usuario);

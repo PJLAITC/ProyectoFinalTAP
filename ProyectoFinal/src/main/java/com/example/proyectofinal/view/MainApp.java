@@ -11,7 +11,7 @@ public class MainApp extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/example/proyectofinal/view/login.fxml")
+                getClass().getResource("login.fxml")
         );
 
         Scene scene = new Scene(loader.load());

@@ -7,12 +7,17 @@ import com.example.proyectofinal.dao.MovimientoDAOImpl;
 import com.example.proyectofinal.model.Cuenta;
 import com.example.proyectofinal.model.Movimiento;
 import com.example.proyectofinal.model.TipoMovimiento;
+import com.example.proyectofinal.view.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class DepositoController {
@@ -42,7 +47,7 @@ public class DepositoController {
             );
 
             if (monto <= 0) {
-                lblMensaje.setText("Ingrese un monto válido.");
+                lblMensaje.setText("Ingrese un monto valido");
                 return;
             }
 
@@ -50,7 +55,7 @@ public class DepositoController {
                     cuentaDAO.buscarPorNumero(numeroCuenta);
 
             if (cuenta.isEmpty()) {
-                lblMensaje.setText("La cuenta no existe.");
+                lblMensaje.setText("La cuenta no existe");
                 return;
             }
 
@@ -78,7 +83,7 @@ public class DepositoController {
 
                 lblMensaje.setText(
                         String.format(
-                                "Depósito realizado. Nuevo saldo: $%.2f",
+                                "Deposito realizado. Nuevo saldo: $%.2f",
                                 nuevoSaldo
                         )
                 );
@@ -86,25 +91,40 @@ public class DepositoController {
                 txtMonto.clear();
 
             } else {
-                lblMensaje.setText("No se pudo realizar el depósito.");
+                lblMensaje.setText("No se pudo realizar el deposito");
             }
 
         } catch (NumberFormatException e) {
 
-            lblMensaje.setText("Ingrese un monto numérico válido.");
+            lblMensaje.setText("Ingrese un numero valido");
 
         } catch (Exception e) {
 
             e.printStackTrace();
-            lblMensaje.setText("Error al realizar el depósito.");
+            lblMensaje.setText("Error al realizar el deposito");
         }
     }
 
     @FXML
     private void regresarMenu(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    MainApp.class.getResource("menu.fxml")
+            );
 
-        Stage stage = (Stage) txtMonto.getScene().getWindow();
+            Parent root = loader.load();
 
-        stage.close();
+            MenuController controller = loader.getController();
+            controller.setNumeroCuenta(numeroCuenta);
+
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("Cajero Automatico");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

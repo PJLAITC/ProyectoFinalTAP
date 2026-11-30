@@ -1,3 +1,4 @@
+
 package com.example.proyectofinal.controller;
 
 import com.example.proyectofinal.model.Usuario;
@@ -6,42 +7,29 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class MenuController {
-
-    @FXML
-    private Label lblBienvenida;
-
-    @FXML
-    private Label lblCuenta;
 
     private Usuario usuario;
     private String numeroCuenta;
 
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
-
-        if (lblBienvenida != null) {
-            lblBienvenida.setText("Bienvenido, " + usuario.getNombre());
-        }
     }
 
     public void setNumeroCuenta(String numeroCuenta) {
         this.numeroCuenta = numeroCuenta;
-
-        if (lblCuenta != null) {
-            lblCuenta.setText("Cuenta: " + numeroCuenta);
-        }
     }
 
     @FXML
     private void consultarSaldo(ActionEvent event) {
         abrirVentana(
-                "/com/example/proyectofinal/view/saldo.fxml",
+                event,
+                "saldo.fxml",
                 "Consulta de saldo",
                 SaldoController.class
         );
@@ -50,7 +38,8 @@ public class MenuController {
     @FXML
     private void abrirDeposito(ActionEvent event) {
         abrirVentana(
-                "/com/example/proyectofinal/view/deposito.fxml",
+                event,
+                "deposito.fxml",
                 "Depósito",
                 DepositoController.class
         );
@@ -59,7 +48,8 @@ public class MenuController {
     @FXML
     private void abrirRetiro(ActionEvent event) {
         abrirVentana(
-                "/com/example/proyectofinal/view/retiro.fxml",
+                event,
+                "retiro.fxml",
                 "Retiro",
                 RetiroController.class
         );
@@ -68,7 +58,8 @@ public class MenuController {
     @FXML
     private void abrirTransferencia(ActionEvent event) {
         abrirVentana(
-                "/com/example/proyectofinal/view/transferencia.fxml",
+                event,
+                "transferencia.fxml",
                 "Transferencia",
                 TransferenciaController.class
         );
@@ -77,7 +68,8 @@ public class MenuController {
     @FXML
     private void verMovimientos(ActionEvent event) {
         abrirVentana(
-                "/com/example/proyectofinal/view/movimientos.fxml",
+                event,
+                "movimientos.fxml",
                 "Movimientos",
                 MovimientosController.class
         );
@@ -85,66 +77,56 @@ public class MenuController {
 
     @FXML
     private void cerrarSesion(ActionEvent event) {
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/example/proyectofinal/view/login.fxml")
-            );
-
-            Parent root = loader.load();
-
-            Stage stage = (Stage) lblCuenta.getScene().getWindow();
-
-            stage.setScene(new Scene(root));
-            stage.setTitle("Inicio de Sesión");
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        abrirVentana(event, "login.fxml", "Inicio de Sesión", null);
     }
 
     private void abrirVentana(
-            String ruta,
+            ActionEvent event,
+            String archivo,
             String titulo,
             Class<?> controlador) {
 
         try {
+            // Busca el FXML en el mismo paquete que MainApp
+            URL ruta = com.example.proyectofinal.view.MainApp.class
+                    .getResource(archivo);
 
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource(ruta)
-            );
+            if (ruta == null) {
+                System.out.println("No se encontró el archivo: " + archivo);
+                return;
+            }
 
+            FXMLLoader loader = new FXMLLoader(ruta);
             Parent root = loader.load();
 
-            Object controller = loader.getController();
+            // Pasa el número de cuenta al controlador correspondiente
+            if (controlador != null) {
+                Object nuevoControlador = loader.getController();
 
-            if (controller instanceof SaldoController c) {
-                c.setNumeroCuenta(numeroCuenta);
+                try {
+                    controlador.getMethod(
+                            "setNumeroCuenta", String.class
+                    ).invoke(nuevoControlador, numeroCuenta);
+
+                } catch (NoSuchMethodException e) {
+                    System.out.println(
+                            "El controlador no tiene setNumeroCuenta(): "
+                                    + controlador.getSimpleName()
+                    );
+                }
             }
 
-            if (controller instanceof DepositoController c) {
-                c.setNumeroCuenta(numeroCuenta);
-            }
-
-            if (controller instanceof RetiroController c) {
-                c.setNumeroCuenta(numeroCuenta);
-            }
-
-            if (controller instanceof TransferenciaController c) {
-                c.setNumeroCuenta(numeroCuenta);
-            }
-
-            if (controller instanceof MovimientosController c) {
-                c.setNumeroCuenta(numeroCuenta);
-            }
-
-            Stage stage = (Stage) lblCuenta.getScene().getWindow();
+            // Obtiene la ventana desde el botón que generó el evento
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
+                    .getScene().getWindow();
 
             stage.setScene(new Scene(root));
             stage.setTitle(titulo);
             stage.show();
 
         } catch (IOException e) {
+            e.printStackTrace();
+        } catch (ReflectiveOperationException e) {
             e.printStackTrace();
         }
     }

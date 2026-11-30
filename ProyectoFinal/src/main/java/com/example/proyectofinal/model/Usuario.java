@@ -4,12 +4,12 @@ public class Usuario {
 
     private int id;
     private String nombre;
-    private String pin;
+    private String password;
 
-    public Usuario(int id, String nombre, String pin) {
+    public Usuario(int id, String nombre, String password) {
         this.id = id;
         this.nombre = nombre;
-        this.pin = pin;
+        this.password = password;
     }
 
     public int getId() {
@@ -28,11 +28,11 @@ public class Usuario {
         this.nombre = nombre;
     }
 
-    public String getPin() {
-        return pin;
+    public String getpassword() {
+        return password;
     }
 
-    public void setPin(String pin) {
-        this.pin = pin;
+    public void setPin(String password) {
+        this.password = password;
     }
 }

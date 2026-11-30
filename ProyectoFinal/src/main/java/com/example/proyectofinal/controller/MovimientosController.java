@@ -3,15 +3,20 @@ package com.example.proyectofinal.controller;
 import com.example.proyectofinal.dao.MovimientoDAO;
 import com.example.proyectofinal.dao.MovimientoDAOImpl;
 import com.example.proyectofinal.model.Movimiento;
+import com.example.proyectofinal.view.MainApp;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 
 public class MovimientosController {
@@ -58,10 +63,24 @@ public class MovimientosController {
 
     @FXML
     private void regresarMenu(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    MainApp.class.getResource("menu.fxml")
+            );
 
-        Stage stage =
-                (Stage) tablaMovimientos.getScene().getWindow();
+            Parent root = loader.load();
 
-        stage.close();
+            MenuController controller = loader.getController();
+            controller.setNumeroCuenta(numeroCuenta);
+
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle("Cajero Automatico");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
