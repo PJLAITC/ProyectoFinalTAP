@@ -1,7 +1,6 @@
 package com.example.proyectofinal.dao;
 
 import com.example.proyectofinal.model.Movimiento;
-
 import java.util.List;
 
 public interface MovimientoDAO {

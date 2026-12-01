@@ -11,10 +11,7 @@ public class Movimiento {
     private LocalDateTime fecha;
     private String descripcion;
 
-    public Movimiento(int id, String numeroCuenta,
-                      TipoMovimiento tipo, double monto,
-                      LocalDateTime fecha, String descripcion) {
-
+    public Movimiento(int id, String numeroCuenta, TipoMovimiento tipo, double monto, LocalDateTime fecha, String descripcion) {
         this.id = id;
         this.numeroCuenta = numeroCuenta;
         this.tipo = tipo;

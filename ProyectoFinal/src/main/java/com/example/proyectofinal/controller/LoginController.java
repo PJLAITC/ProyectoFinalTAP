@@ -1,4 +1,3 @@
-
 package com.example.proyectofinal.controller;
 
 import com.example.proyectofinal.dao.UsuarioDAO;
@@ -45,8 +44,7 @@ public class LoginController {
             return;
         }
 
-        Optional<Usuario> resultado =
-                usuarioDAO.buscarPorNombreYPassword(nombre, password);
+        Optional<Usuario> resultado = usuarioDAO.buscarPorNombreYPassword(nombre, password);
 
         if (resultado.isEmpty()) {
             lblMensaje.setText("Usuario o contraseña incorrectos");
@@ -54,37 +52,24 @@ public class LoginController {
         }
 
         Usuario usuario = resultado.get();
-        List<Cuenta> cuentas =
-                cuentaDAO.listarPorUsuario(usuario.getId());
+        List<Cuenta> cuentas = cuentaDAO.listarPorUsuario(usuario.getId());
 
         if (cuentas == null || cuentas.isEmpty()) {
             lblMensaje.setText("Este usuario no tiene cuentas bancarias");
             return;
         }
-
         Cuenta cuenta = cuentas.get(0);
-
         try {
-
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/example/proyectofinal/view/menu.fxml")
-            );
-
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/proyectofinal/view/menu.fxml"));
             Parent root = loader.load();
-
             MenuController controller = loader.getController();
-
             controller.setUsuario(usuario);
             controller.setNumeroCuenta(cuenta.getNumeroCuenta());
-
             Stage stage = (Stage) txtCuenta.getScene().getWindow();
-
             stage.setScene(new Scene(root));
             stage.setTitle("Cajero Automatico");
             stage.show();
-
         } catch (IOException e) {
-
             e.printStackTrace();
             lblMensaje.setText("No se pudo abrir el menu");
         }

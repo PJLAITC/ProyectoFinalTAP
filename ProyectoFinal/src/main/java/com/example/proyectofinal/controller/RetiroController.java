@@ -16,8 +16,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 public class RetiroController {
@@ -32,147 +32,83 @@ public class RetiroController {
     private Label lblMensaje;
 
     private String numeroCuenta;
-
     private final CuentaDAO cuentaDAO = new CuentaDAOImpl();
     private final MovimientoDAO movimientoDAO = new MovimientoDAOImpl();
 
     public void setNumeroCuenta(String numeroCuenta) {
-
         this.numeroCuenta = numeroCuenta;
-
         cargarSaldo();
     }
 
     private void cargarSaldo() {
-
-        Optional<Cuenta> cuenta =
-                cuentaDAO.buscarPorNumero(numeroCuenta);
-
+        Optional<Cuenta> cuenta = cuentaDAO.buscarPorNumero(numeroCuenta);
         if (cuenta.isPresent()) {
-
-            lblSaldo.setText(
-                    String.format(
-                            "$%.2f",
-                            cuenta.get().getSaldo()
-                    )
-            );
-
+            lblSaldo.setText(String.format("$%.2f", cuenta.get().getSaldo()));
         } else {
-
             lblSaldo.setText("No disponible");
         }
     }
 
     @FXML
     private void realizarRetiro(ActionEvent event) {
-
         try {
-
-            double monto = Double.parseDouble(
-                    txtMonto.getText().trim()
-            );
-
+            double monto = Double.parseDouble(txtMonto.getText().trim());
             if (monto <= 0) {
-                lblMensaje.setText("Ingrese un monto válido.");
+                lblMensaje.setText("Ingrese un monto valido");
                 return;
             }
 
-            Optional<Cuenta> cuenta =
-                    cuentaDAO.buscarPorNumero(numeroCuenta);
+            Optional<Cuenta> cuenta = cuentaDAO.buscarPorNumero(numeroCuenta);
 
             if (cuenta.isEmpty()) {
-                lblMensaje.setText("La cuenta no existe.");
+                lblMensaje.setText("La cuenta no existe");
                 return;
             }
 
-            double saldoActual =
-                    cuenta.get().getSaldo();
-
+            double saldoActual = cuenta.get().getSaldo();
             if (monto > saldoActual) {
-
-                lblMensaje.setText(
-                        "Fondos insuficientes."
-                );
-
+                lblMensaje.setText("No cuentas con ese saldo");
                 return;
             }
 
-            double nuevoSaldo =
-                    saldoActual - monto;
-
-            boolean actualizado =
-                    cuentaDAO.actualizarSaldo(
-                            numeroCuenta,
-                            nuevoSaldo
-                    );
+            double nuevoSaldo = saldoActual - monto;
+            boolean actualizado = cuentaDAO.actualizarSaldo(numeroCuenta, nuevoSaldo);
 
             if (actualizado) {
-
                 Movimiento movimiento = new Movimiento(
                         0,
                         numeroCuenta,
                         TipoMovimiento.RETIRO,
                         monto,
-                        null,
+                        LocalDateTime.now(),
                         "Retiro en cajero"
                 );
 
                 movimientoDAO.registrar(movimiento);
-
-                lblSaldo.setText(
-                        String.format(
-                                "$%.2f",
-                                nuevoSaldo
-                        )
-                );
-
-                lblMensaje.setText(
-                        "Retiro realizado correctamente."
-                );
-
+                lblSaldo.setText(String.format("$%.2f", nuevoSaldo));
+                lblMensaje.setText("Retiro realizado correctamente");
                 txtMonto.clear();
-
             } else {
-
-                lblMensaje.setText(
-                        "No se pudo realizar el retiro."
-                );
+                lblMensaje.setText("No se pudo realizar el retiro");
             }
-
         } catch (NumberFormatException e) {
-
-            lblMensaje.setText(
-                    "Ingrese un monto numérico válido."
-            );
-
+            lblMensaje.setText("Ingrese un numero valido");
         } catch (Exception e) {
-
             e.printStackTrace();
-
-            lblMensaje.setText(
-                    "Error al realizar el retiro."
-            );
+            lblMensaje.setText("Error al realizar el retiro");
         }
     }
 
     @FXML
     private void regresarMenu(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    MainApp.class.getResource("menu.fxml")
-            );
-
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("menu.fxml"));
             Parent root = loader.load();
-
             MenuController controller = loader.getController();
             controller.setNumeroCuenta(numeroCuenta);
-
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
-                    .getScene().getWindow();
-
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Cajero Automatico");
-
         } catch (IOException e) {
             e.printStackTrace();
         }

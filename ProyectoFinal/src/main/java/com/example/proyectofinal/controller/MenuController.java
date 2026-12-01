@@ -1,4 +1,3 @@
-
 package com.example.proyectofinal.controller;
 
 import com.example.proyectofinal.model.Usuario;
@@ -8,7 +7,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
 import java.io.IOException;
 import java.net.URL;
 
@@ -40,7 +38,7 @@ public class MenuController {
         abrirVentana(
                 event,
                 "deposito.fxml",
-                "Depósito",
+                "Deposito",
                 DepositoController.class
         );
     }
@@ -80,50 +78,32 @@ public class MenuController {
         abrirVentana(event, "login.fxml", "Inicio de Sesión", null);
     }
 
-    private void abrirVentana(
-            ActionEvent event,
-            String archivo,
-            String titulo,
-            Class<?> controlador) {
-
+    private void abrirVentana(ActionEvent event, String archivo, String titulo, Class<?> controlador) {
         try {
-            // Busca el FXML en el mismo paquete que MainApp
             URL ruta = com.example.proyectofinal.view.MainApp.class
                     .getResource(archivo);
 
             if (ruta == null) {
-                System.out.println("No se encontró el archivo: " + archivo);
+                System.out.println("No se encontro el archivo: " + archivo);
                 return;
             }
 
             FXMLLoader loader = new FXMLLoader(ruta);
             Parent root = loader.load();
 
-            // Pasa el número de cuenta al controlador correspondiente
             if (controlador != null) {
                 Object nuevoControlador = loader.getController();
-
                 try {
-                    controlador.getMethod(
-                            "setNumeroCuenta", String.class
-                    ).invoke(nuevoControlador, numeroCuenta);
-
+                    controlador.getMethod("setNumeroCuenta", String.class).invoke(nuevoControlador, numeroCuenta);
                 } catch (NoSuchMethodException e) {
-                    System.out.println(
-                            "El controlador no tiene setNumeroCuenta(): "
-                                    + controlador.getSimpleName()
-                    );
+                    System.out.println("El controlador no tiene setNumeroCuenta(): " + controlador.getSimpleName());
                 }
             }
 
-            // Obtiene la ventana desde el botón que generó el evento
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
-                    .getScene().getWindow();
-
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle(titulo);
             stage.show();
-
         } catch (IOException e) {
             e.printStackTrace();
         } catch (ReflectiveOperationException e) {

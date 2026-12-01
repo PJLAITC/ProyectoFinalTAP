@@ -2,7 +2,6 @@ package com.example.proyectofinal.dao;
 
 import com.example.proyectofinal.conexion.Conexion;
 import com.example.proyectofinal.model.Usuario;
-
 import java.sql.*;
 import java.util.Optional;
 
@@ -10,71 +9,42 @@ public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
     public Optional<Usuario> buscarPorId(int id) {
-
-        String sql = """
-                SELECT id, nombre, password
-                FROM usuarios
-                WHERE id = ?
-                """;
-
+        String sql = "SELECT id, nombre, password FROM usuarios WHERE id = ?";
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, id);
-
-            ResultSet rs = ps.executeQuery();
-
+                ps.setInt(1, id);
+                ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-
                 Usuario usuario = new Usuario(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("password")
-                );
-
+                        rs.getString("password"));
                 return Optional.of(usuario);
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return Optional.empty();
     }
 
     @Override
-    public Optional<Usuario> buscarPorNombreYPassword(
-            String nombre, String password) {
-
-        String sql = """
-            SELECT id, nombre, password
-            FROM usuarios
-            WHERE nombre = ? AND password = ?
-            """;
-
+    public Optional<Usuario> buscarPorNombreYPassword(String nombre, String password) {
+        String sql = "SELECT id, nombre, password FROM usuarios WHERE nombre = ? AND password = ?";
         try (Connection con = Conexion.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setString(1, nombre);
-            ps.setString(2, password);
-
+                ps.setString(1, nombre);
+                ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
-
             if (rs.next()) {
-
                 Usuario usuario = new Usuario(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("password")
-                );
-
+                        rs.getString("password"));
                 return Optional.of(usuario);
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return Optional.empty();
     }
 }

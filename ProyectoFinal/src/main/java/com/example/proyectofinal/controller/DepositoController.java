@@ -16,8 +16,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 public class DepositoController {
@@ -41,65 +41,38 @@ public class DepositoController {
     private void realizarDeposito(ActionEvent event) {
 
         try {
-
-            double monto = Double.parseDouble(
-                    txtMonto.getText().trim()
-            );
-
+            double monto = Double.parseDouble(txtMonto.getText().trim());
             if (monto <= 0) {
                 lblMensaje.setText("Ingrese un monto valido");
                 return;
             }
-
-            Optional<Cuenta> cuenta =
-                    cuentaDAO.buscarPorNumero(numeroCuenta);
+            Optional<Cuenta> cuenta = cuentaDAO.buscarPorNumero(numeroCuenta);
 
             if (cuenta.isEmpty()) {
                 lblMensaje.setText("La cuenta no existe");
                 return;
             }
 
-            double nuevoSaldo =
-                    cuenta.get().getSaldo() + monto;
-
-            boolean actualizado =
-                    cuentaDAO.actualizarSaldo(
-                            numeroCuenta,
-                            nuevoSaldo
-                    );
+            double nuevoSaldo = cuenta.get().getSaldo() + monto;
+            boolean actualizado = cuentaDAO.actualizarSaldo(numeroCuenta, nuevoSaldo);
 
             if (actualizado) {
-
                 Movimiento movimiento = new Movimiento(
                         0,
                         numeroCuenta,
                         TipoMovimiento.DEPOSITO,
                         monto,
-                        null,
-                        "Depósito en cajero"
-                );
-
+                        LocalDateTime.now(),
+                        "Deposito en cajero");
                 movimientoDAO.registrar(movimiento);
-
-                lblMensaje.setText(
-                        String.format(
-                                "Deposito realizado. Nuevo saldo: $%.2f",
-                                nuevoSaldo
-                        )
-                );
-
+                lblMensaje.setText(String.format("Nuevo Total: $%.2f", nuevoSaldo));
                 txtMonto.clear();
-
             } else {
                 lblMensaje.setText("No se pudo realizar el deposito");
             }
-
         } catch (NumberFormatException e) {
-
             lblMensaje.setText("Ingrese un numero valido");
-
         } catch (Exception e) {
-
             e.printStackTrace();
             lblMensaje.setText("Error al realizar el deposito");
         }
@@ -108,21 +81,13 @@ public class DepositoController {
     @FXML
     private void regresarMenu(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(
-                    MainApp.class.getResource("menu.fxml")
-            );
-
+            FXMLLoader loader = new FXMLLoader(MainApp.class.getResource("menu.fxml"));
             Parent root = loader.load();
-
             MenuController controller = loader.getController();
             controller.setNumeroCuenta(numeroCuenta);
-
-            Stage stage = (Stage) ((javafx.scene.Node) event.getSource())
-                    .getScene().getWindow();
-
+            Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Cajero Automatico");
-
         } catch (IOException e) {
             e.printStackTrace();
         }
