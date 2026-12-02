@@ -15,7 +15,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.List;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 public class MovimientosController {
 
@@ -23,7 +25,7 @@ public class MovimientosController {
     private TableView<Movimiento> tablaMovimientos;
 
     @FXML
-    private TableColumn<Movimiento, String> colFecha;
+    private TableColumn<Movimiento, LocalDateTime> colFecha;
 
     @FXML
     private TableColumn<Movimiento, String> colTipo;
@@ -43,6 +45,10 @@ public class MovimientosController {
     }
 
     private void cargarMovimientos() {
+        colFecha.setCellValueFactory(new PropertyValueFactory<>("fecha"));
+        colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+        colMonto.setCellValueFactory(new PropertyValueFactory<>("monto"));
+        colDescripcion.setCellValueFactory(new PropertyValueFactory<>("descripcion"));
         List<Movimiento> movimientos = movimientoDAO.listarPorCuenta(numeroCuenta);
         ObservableList<Movimiento> lista = FXCollections.observableArrayList(movimientos);
         tablaMovimientos.setItems(lista);

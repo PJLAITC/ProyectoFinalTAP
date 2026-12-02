@@ -38,13 +38,14 @@ public class LoginController {
 
         String nombre = txtCuenta.getText().trim();
         String password = txtPin.getText().trim();
+        String passwordHash = com.example.proyectofinal.model.SeguridadUtil.sha1(password);
 
         if (nombre.isEmpty() || password.isEmpty()) {
             lblMensaje.setText("Ingresa usuario y contraseña");
             return;
         }
 
-        Optional<Usuario> resultado = usuarioDAO.buscarPorNombreYPassword(nombre, password);
+        Optional<Usuario> resultado = usuarioDAO.buscarPorNombreYPassword(nombre, passwordHash);
 
         if (resultado.isEmpty()) {
             lblMensaje.setText("Usuario o contraseña incorrectos");

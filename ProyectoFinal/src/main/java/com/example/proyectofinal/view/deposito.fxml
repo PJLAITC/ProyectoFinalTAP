@@ -18,5 +18,5 @@
 
     <Button onAction="#regresarMenu" prefWidth="200" text="Cancelar" translateY="50.0" />
 
-    <Label fx:id="lblMensaje" text="" wrapText="true" />
+    <Label fx:id="lblMensaje" text="" translateY="-80.0" wrapText="true" />
 </VBox>

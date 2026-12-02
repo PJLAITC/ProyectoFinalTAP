@@ -5,6 +5,7 @@ module com.example.proyectofinal {
     requires java.sql;
 
     opens com.example.proyectofinal.controller to javafx.fxml;
+    opens com.example.proyectofinal.model to javafx.base;
 
     exports com.example.proyectofinal.view;
 }
