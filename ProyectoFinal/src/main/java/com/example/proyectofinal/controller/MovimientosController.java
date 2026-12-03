@@ -19,6 +19,13 @@ import java.time.LocalDateTime;
 import java.util.List;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+/**
+ * Controlador de la ventana de historial de movimientos
+ *
+ * <p>Obtiene los movimientos asociados a una cuenta y los
+ * presenta en una tabla</p>
+ */
+
 public class MovimientosController {
 
     @FXML

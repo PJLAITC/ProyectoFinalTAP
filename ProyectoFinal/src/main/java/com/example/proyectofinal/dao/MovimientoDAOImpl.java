@@ -11,6 +11,14 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementa {@link MovimientoDAO} encargada de gestionar
+ * los movimientos bancarios almacenados en la base de datos
+ *
+ * <p>Utiliza JDBC para registrar y consultar las operaciones
+ * realizadas por las cuentas</p>
+ */
+
 public class MovimientoDAOImpl implements MovimientoDAO {
 
     @Override

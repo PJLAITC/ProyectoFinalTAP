@@ -19,6 +19,14 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Controlador de la ventana de inicio de sesion
+ *
+ * <p>Gestiona la captura de las credenciales introducidas por
+ * el usuario, realiza el proceso de autenticación y permite
+ * acceder al sistema cuando las credenciales son validas</p>
+ */
+
 public class LoginController {
 
     @FXML

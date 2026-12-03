@@ -20,6 +20,14 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+/**
+ * Controlador encargado de gestionar los retiros
+ *
+ * <p>Valida el monto solicitado, comprueba la disponibilidad
+ * de fondos, actualiza el saldo y registra el retiro como
+ * un movimiento bancario</p>
+ */
+
 public class RetiroController {
 
     @FXML

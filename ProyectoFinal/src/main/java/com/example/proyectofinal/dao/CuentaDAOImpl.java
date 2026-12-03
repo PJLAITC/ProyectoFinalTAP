@@ -8,6 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Implementa {@link CuentaDAO} y se encargada de realizar operaciones
+ * sobre las cuentas bancarias en la base de datos
+ *
+ * <p>Utiliza JDBC para consultar y actualizar informacion
+ * relacionada con los saldos y datos de las cuentas</p>
+ */
+
 public class CuentaDAOImpl implements CuentaDAO {
 
     @Override

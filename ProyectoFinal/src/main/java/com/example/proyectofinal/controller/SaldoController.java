@@ -14,6 +14,13 @@ import javafx.scene.Scene;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Controlador de la ventana de consulta de saldo
+ *
+ * <p>Obtiene la información de la cuenta seleccionada y muestra
+ * al usuario su numero de cuenta y saldo disponible</p>
+ */
+
 public class SaldoController {
 
     @FXML

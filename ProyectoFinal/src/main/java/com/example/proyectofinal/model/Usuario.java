@@ -1,5 +1,12 @@
 package com.example.proyectofinal.model;
 
+/**
+ * Representa a un usuario registrado en el sistema
+ *
+ * <p>Contiene la informacion basica del usuario, como su identificador,
+ * nombre y contraseña</p>
+ */
+
 public class Usuario {
 
     private int id;

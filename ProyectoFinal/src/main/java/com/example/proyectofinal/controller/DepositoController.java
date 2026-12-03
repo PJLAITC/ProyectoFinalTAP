@@ -20,6 +20,13 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
+/**
+ * Controlador encargado de gestionar los depositos realizados
+ *
+ * <p>Valida el monto ingresado, actualiza el saldo de la cuenta
+ * y registra el deposito como un movimiento bancario</p>
+ */
+
 public class DepositoController {
 
     @FXML

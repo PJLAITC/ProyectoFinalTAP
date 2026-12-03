@@ -4,6 +4,13 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+/**
+ * Se encarga de la seguridad de las contraseñas a travez de la encriptacion
+ *
+ * <p>Proporciona un metodo para generar hashes SHA-1 utilizados
+ * durante el proceso de autenticación de los usuarios</p>
+ */
+
 public class SeguridadUtil {
     public static String sha1(String texto) {
         try {

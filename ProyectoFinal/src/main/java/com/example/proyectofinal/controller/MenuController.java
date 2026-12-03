@@ -10,6 +10,14 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * Controlador del menu principal
+ *
+ * <p>Gestiona las opciones disponibles para el usuario luego
+ * de iniciar sesion, como consultar saldo, realizar depositos,
+ * retiros, transferencias y consultar movimientos</p>
+ */
+
 public class MenuController {
 
     private Usuario usuario;

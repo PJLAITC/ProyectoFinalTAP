@@ -15,6 +15,14 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Controlador encargado de gestionar las transferencias entre cuentas
+ *
+ * <p>Valida la informacion de la transferencia, verifica
+ * la disponibilidad de fondos, actualiza las cuentas
+ * involucradas y registra los movimientos</p>
+ */
+
 public class TransferenciaController {
 
     @FXML

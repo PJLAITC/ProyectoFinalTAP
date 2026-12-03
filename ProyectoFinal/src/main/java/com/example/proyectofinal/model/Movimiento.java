@@ -2,6 +2,14 @@ package com.example.proyectofinal.model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Representa una operacion bancaria para ver el historial
+ *
+ * <p>Un movimiento puede corresponder a operaciones como depositos,
+ * retiros o transferencias y almacena informacion como el tipo de
+ * movimiento, monto, fecha y descripcion</p>
+ */
+
 public class Movimiento {
 
     private int id;

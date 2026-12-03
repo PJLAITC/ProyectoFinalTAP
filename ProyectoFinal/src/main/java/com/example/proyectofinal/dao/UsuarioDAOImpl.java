@@ -5,6 +5,13 @@ import com.example.proyectofinal.model.Usuario;
 import java.sql.*;
 import java.util.Optional;
 
+/**
+ * Implementación de {@link UsuarioDAO} encargada de realizar las operaciones de base de datos
+ *
+ * <p>Contiene las consultas necesarias para buscar usuarios
+ * y recuperar su informacion desde la base de datos</p>
+ */
+
 public class UsuarioDAOImpl implements UsuarioDAO {
 
     @Override
